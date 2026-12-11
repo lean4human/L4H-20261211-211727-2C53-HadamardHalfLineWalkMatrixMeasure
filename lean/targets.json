@@ -24,6 +24,30 @@
           "value": "本题检验两个副对角块都奇异时，拆分 Hadamard 币所得游走的完整分块转移算子能否纳入论文的矩阵正交多项式框架。"
         }
       },
+      "review": {
+        "boundary_cases": "The omitted left step at site zero gives the upper-block-only row. The zeroth polynomial is the identity, and the first Hankel truncation is the total matrix mass.",
+        "correspondence": {
+          "conclusion": "The positive proposition asks for one matrix measure and one polynomial sequence jointly satisfying the normalized recurrence and pairwise orthogonality.",
+          "correspondence": "The measure is represented by its density with respect to a finite scalar measure. The boundary recurrence is stated at zero and a shifted natural index implements every positive site.",
+          "definitions": "The paper gives the coin in Equation One dot Twenty-Four, row vectorization in Section Two and the absorbing block operator in Section Three. Lean constructs each block and evaluates a sequence of real matrix polynomials.",
+          "hypotheses": "The transition blocks are fixed and both are singular. The proposed measure must be positive on the real line, all moments must be finite, and the corresponding moment Hankel matrices must be positive definite.",
+          "reviewer": "site-review-8_4r1OrHUU5spLhYzt6Fx-VlOsgIP9FT1_PdoziPnV4",
+          "scope": "The target treats the first Hadamard existence question in the paper’s full matrix orthogonal polynomial setting. The question about the triangular pair begins later in the same item.",
+          "source_statement": "Jacq and Lardizabal ask in the first question of item three of Section Seven whether the open quantum walk induced by the split Hadamard coin has an associated matrix measure."
+        },
+        "dependencies": "The Lean target depends on Mathlib matrix, polynomial and measure definitions. The published existence criterion requires nonsingular off-diagonal blocks, so its equivalence cannot be invoked for this coin.",
+        "domains": "Sites, moment orders and polynomial indices are natural numbers. The spectral variable is real and pairs of two-valued indices form the four-dimensional real internal matrix coordinates.",
+        "evidence": {
+          "audit_sha256": "c060da3e82cb85ced41337dcdcb63dd6207e67b9445b565327f264c4ad8c8f1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c56a07a85ccbc12cb0ece4be46a2f63bf8ddcd739fd6d8e0f31aec0347da5ec"
+        },
+        "nonvacuity": "The identity initial polynomial and positive definite zeroth moment rule out the all-zero choices. The boundary equation retains the obstruction caused by a singular right block.",
+        "preparer": "site-publication-5a5a69e4faaa1a90692b959a5063b8d0cac3eb7e",
+        "reviewer": "site-review-8_4r1OrHUU5spLhYzt6Fx-VlOsgIP9FT1_PdoziPnV4",
+        "source_sha256": "cb93a142fc05b258a227de2df4c0893b4b20865b9b5ea5d6b600586b4e57753a",
+        "target_digest": "01ee23ec840000c8006810aa8d3fff59d8198aeea7f2bf0015a1b0536eee54a1"
+      },
       "source": {
         "authors": [
           "Thomas S. Jacq",
@@ -35,7 +59,7 @@
         "revision": "5a5a69e4faaa1a90692b959a5063b8d0cac3eb7e",
         "sha256": "cb93a142fc05b258a227de2df4c0893b4b20865b9b5ea5d6b600586b4e57753a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01ee23ec840000c8006810aa8d3fff59d8198aeea7f2bf0015a1b0536eee54a1"
     }
   }
