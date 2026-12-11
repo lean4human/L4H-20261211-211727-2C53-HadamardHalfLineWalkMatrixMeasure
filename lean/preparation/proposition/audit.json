@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cleared rows are identically zero, and the negative sign appears only in the second column of the left coin.",
+      "clause": "hadamard-coin",
+      "conclusion": "The recurrence and the measure question are about this particular fixed pair of two-dimensional coins.",
+      "definitions": "The right coin retains the positive first row of the normalized Hadamard matrix. The left coin retains its second row with the negative final entry.",
+      "dependencies": "The target uses real matrices and the real square root from Mathlib to define the entries directly.",
+      "hypotheses": "The normalization is the reciprocal of the positive real square root of two, as in the split Hadamard example.",
+      "nonvacuity": "Both coins are nonzero and their adjoint squares sum to the identity because the two Hadamard rows are orthonormal.",
+      "quantifiers": "The two coins are fixed before the existential witnesses and all four entries of each coin are specified.",
+      "scope_and_credit": "Equation one dot twenty-four in the paper by Jacq and Lardizabal supplies the coin for the first question of item three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section Three uses just the upper block in the initial row. Each of the two fixed conjugation blocks has rank one.",
+      "clause": "conjugation-blocks",
+      "conclusion": "The product of the two coordinate entries is the required conjugation block entry and gives a real matrix of order four.",
+      "definitions": "Row-order vectorization of conjugation gives the Kronecker product of the coin and its complex conjugate. The coins have real entries, so both factors equal the coin.",
+      "dependencies": "Section Two supplies the vectorization convention and Section Three supplies the placement of the blocks in the half-line operator.",
+      "hypotheses": "The paper uses the upper block for the right coin and the lower block for the left coin, with zero main diagonal.",
+      "nonvacuity": "The tensor blocks have nonzero entries. Their singularity is part of the example, and the target requires neither block to be invertible.",
+      "quantifiers": "Each block entry is defined for a row and a column indexed by pairs of two-valued row and column coordinates.",
+      "scope_and_credit": "The full block representation belongs to the setup of Jacq and Lardizabal and applies to the Hadamard pair named in their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single measure is defined on the real spectral line, while the polynomial indices start at the retained boundary site zero.",
+      "clause": "positive-matrix-measure",
+      "conclusion": "The proposition asks for simultaneous existence of the measure and orthogonal polynomials satisfying the fixed half-line recurrence.",
+      "definitions": "The measure and density together represent the matrix measure. The polynomial sequence is indexed by the natural numbers with one real polynomial for each matrix entry.",
+      "dependencies": "The target represents real matrices of order four by pairs of two-valued indices and uses the Mathlib real polynomial type for each entry.",
+      "hypotheses": "The coin and the two transition blocks are fixed before the witnesses are chosen. All measure conditions and polynomial conditions are imposed on the same witnesses.",
+      "nonvacuity": "A zero measure or a zero polynomial sequence cannot provide the required positive definite Hankel matrices and identity initial polynomial.",
+      "quantifiers": "The proposition existentially quantifies one scalar measure, one matrix-valued density, and one sequence of matrix polynomials jointly.",
+      "scope_and_credit": "The simultaneous existence condition spells out the matrix measure question posed by Jacq and Lardizabal in the first part of item three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace of a finite positive matrix measure is a finite dominating scalar measure for atomic, singular and continuous components alike.",
+      "clause": "borel-set-positivity",
+      "conclusion": "Integration of the weight defines a finite matrix measure with real symmetric positive semidefinite values on Borel sets.",
+      "definitions": "The value of the matrix measure on a Borel set is the entrywise integral of the matrix weight over that set.",
+      "dependencies": "The representation uses finite positive scalar measures and entrywise integration. The zeroth moment condition supplies integrability for the indicator of each Borel set.",
+      "hypotheses": "The scalar measure is finite, the weight is positive semidefinite almost everywhere, and the zeroth moment condition makes every entry integrable.",
+      "nonvacuity": "Radon–Nikodym densities with respect to the trace reconstruct every finite positive matrix measure of this type. A countable dense set of vectors tests their positivity almost everywhere.",
+      "quantifiers": "One finite scalar Borel measure and one matrix weight are used for all Borel sets. The weight is positive semidefinite almost everywhere.",
+      "scope_and_credit": "Positivity is the measure condition in the matrix orthogonal polynomial setting discussed by Jacq and Lardizabal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth power gives the total matrix mass. Odd orders use signed real powers of the spectral variable.",
+      "clause": "matrix-moments",
+      "conclusion": "One moment matrix is defined for each nonnegative integer order, with the same measure used throughout.",
+      "definitions": "A moment entry is the integral of the corresponding matrix density entry multiplied by the real coordinate to the specified power.",
+      "dependencies": "The Lean moment function uses the same weight and scalar measure as the matrix positivity and orthogonality clauses.",
+      "hypotheses": "Finiteness is expressed as entrywise integrability for every power, which gives the absolute integrability needed for the stated moments.",
+      "nonvacuity": "Each prescribed moment entry is an integral of an integrable function, so the convention for nonintegrable integrals cannot supply a spurious value.",
+      "quantifiers": "Every natural moment order and every ordered pair of internal indices is covered by the target integrability requirement.",
+      "scope_and_credit": "The moment sequence instantiates the Hankel condition in Theorem One dot One as used in the paper of Jacq and Lardizabal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level zero the Hankel matrix is the zeroth moment. At each further level the indexing includes both endpoints.",
+      "clause": "positive-hankel",
+      "conclusion": "The target imposes the full sequence of positive definite Hankel matrices occurring in the paper’s matrix measure setting.",
+      "definitions": "The block indexed by two exponents is the moment whose order is their sum, and positivity is strict in the target.",
+      "dependencies": "The Hankel construction uses natural exponent addition and the target’s entrywise moment function. Its positivity is a separate conclusion about the assembled matrix.",
+      "hypotheses": "All blocks use the moments of one positive matrix measure, and each finite block matrix must meet Matrix.PosDef.",
+      "nonvacuity": "The zeroth Hankel matrix already requires strictly positive mass in every nonzero internal direction and rules out the zero measure.",
+      "quantifiers": "Every natural truncation level is required. Each Hankel row and column couples an exponent from zero through that level with an internal coordinate.",
+      "scope_and_credit": "The positive definite Hankel requirement comes from the orthogonal matrix measure setting of Theorem One dot One, attributed to Dette and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization holds at zero and every other real argument. The boundary row has no main-diagonal or lower-block term.",
+      "clause": "absorbing-origin",
+      "conclusion": "The zeroth recurrence equation gives the right block multiplied on the left of the first polynomial, with the zeroth polynomial multiplied by the scalar spectral variable.",
+      "definitions": "The zeroth polynomial evaluates to the identity of order four. The subdiagonal term vanishes by the negative-index zero convention.",
+      "dependencies": "The boundary row uses the block arrangement in Equation Three dot One and the normalization in Equation One dot Nine.",
+      "hypotheses": "The sites start at zero, and the absorbing boundary omits the left step out of the retained half-line.",
+      "nonvacuity": "The identity normalization rules out the zero sequence. The rank-one right block makes this a genuine constraint at any nonzero real argument.",
+      "quantifiers": "Both the identity normalization and the boundary-row equation are imposed for every real argument.",
+      "scope_and_credit": "The absorption convention is the one used for the matrix measures of Section Three by Jacq and Lardizabal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first shifted natural index gives the first interior site and refers back to the normalized zeroth polynomial.",
+      "clause": "interior-recurrence",
+      "conclusion": "At each interior site the scalar times the current polynomial equals the upper block times the next polynomial plus the lower block times the previous polynomial.",
+      "definitions": "The symbol q denotes entrywise polynomial evaluation. Matrix multiplication places both transition blocks on the left of their adjacent polynomial values.",
+      "dependencies": "In Equation One dot Nine the lower coefficient is already the actual subdiagonal block, written there as the transpose of the paper’s indexed coefficient.",
+      "hypotheses": "Both off-diagonal blocks are the fixed Hadamard conjugation blocks, and the main diagonal of the half-line operator is zero.",
+      "nonvacuity": "The recurrence is required for the whole sequence at every real argument, with the same polynomials as in the boundary row and orthogonality clause.",
+      "quantifiers": "The interior equation ranges over every real argument and every positive site index, via a natural index shifted by one.",
+      "scope_and_credit": "This specializes the recurrence of Jacq and Lardizabal to the blocks in Equation Three dot One and their split Hadamard coin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included whenever paired with a positive index. Equal indices are outside the off-diagonal orthogonality condition.",
+      "clause": "pairwise-orthogonality",
+      "conclusion": "Each pair of distinct polynomials is orthogonal for the left matrix inner product using the common positive measure.",
+      "definitions": "The matrix integrand is the first polynomial times the matrix density times the transpose of the second polynomial, integrated entrywise.",
+      "dependencies": "The left matrix product order follows Equation One dot Ten and the orthogonality requirement follows Theorem One dot One.",
+      "hypotheses": "The polynomials have real coefficients and the entries of the matrix weight have integrable multiples by all natural powers.",
+      "nonvacuity": "Each entry of the integrand is a finite sum of polynomial multiples of weight entries and is integrable by the moment hypothesis.",
+      "quantifiers": "Every ordered pair of distinct natural polynomial indices must satisfy the zero-matrix integral identity.",
+      "scope_and_credit": "Jacq and Lardizabal use this matrix orthogonal polynomial setting for the half-line question. The target retains the existence direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c56a07a85ccbc12cb0ece4be46a2f63bf8ddcd739fd6d8e0f31aec0347da5ec",
+  "repository": "lean4human/L4H-20261211-211727-2C53-HadamardHalfLineWalkMatrixMeasure",
+  "reviewer_operation": "site-review-8_4r1OrHUU5spLhYzt6Fx-VlOsgIP9FT1_PdoziPnV4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement is the first question in item three of Section Seven of the third arXiv version. Equation One dot Twenty-Four gives the fixed coin, Section Two gives row vectorization, and Section Three fixes the absorbing operator. The clauses cover the real matrix measure and its moments, every positive definite Hankel truncation, normalization and both recurrence rows, and the left orthogonality integrals. The existence proposition keeps the question open to either proof direction. The triangular-pair questions and the finite-interval mean hitting-time conjecture have distinct source coordinates.",
+  "source_digest": "cb93a142fc05b258a227de2df4c0893b4b20865b9b5ea5d6b600586b4e57753a",
+  "target_id": "proposition"
+}

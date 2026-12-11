@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "R=\\frac{1}{\\sqrt 2}\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix},\n\\qquad\nL=\\frac{1}{\\sqrt 2}\\begin{pmatrix}0&0\\\\1&-1\\end{pmatrix}.",
+      "id": "hadamard-coin",
+      "lean_fragment": "let scale : ℝ := 1 / Real.sqrt 2\n  let leftCoin : Matrix (Fin 2) (Fin 2) ℝ := fun a b =>\n    if a = 0 then 0 else if b = 0 then scale else -scale\n  let rightCoin : Matrix (Fin 2) (Fin 2) ℝ := fun a _ =>\n    if a = 0 then scale else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With row-order vectorization of the internal matrices, the block representations of $X\\mapsto RXR^*$ and $X\\mapsto LXL^*$ are $[R]=R\\otimes R$ and $[L]=L\\otimes L$, respectively.",
+      "id": "conjugation-blocks",
+      "lean_fragment": "let transitionBlock (coin : Matrix (Fin 2) (Fin 2) ℝ) :\n      Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=\n    fun a b => coin a.1 b.1 * coin a.2 b.2\n  let leftBlock := transitionBlock leftCoin\n  let rightBlock := transitionBlock rightCoin",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, does there exist a positive $4\\times 4$ matrix-valued Borel measure $W$ on $\\mathbb R$, with finite moments of every order, and a sequence of real $4\\times 4$ matrix polynomials $(Q_n)_{n\\ge 0}$ satisfying the recurrence of the walk below, such that all moment Hankel matrices of $W$ are positive definite and the polynomials are mutually orthogonal?",
+      "id": "positive-matrix-measure",
+      "lean_fragment": "∃ (μ : MeasureTheory.Measure ℝ)\n      (weight : ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ)\n      (polynomials : ℕ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) (Polynomial ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here positivity of $W$ means that its value on each Borel set is a real symmetric positive semidefinite matrix.",
+      "id": "borel-set-positivity",
+      "lean_fragment": "MeasureTheory.IsFiniteMeasure μ ∧\n    μ {x : ℝ | ¬ (weight x).PosSemidef} = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $M_k=\\int_{\\mathbb R}x^k\\,dW(x)$, the requirements on the measure and the polynomials are",
+      "id": "matrix-moments",
+      "lean_fragment": "(∀ (k : ℕ) (a b : Fin 2 × Fin 2),\n      MeasureTheory.Integrable (fun x : ℝ => x ^ k * weight x a b) μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(M_{a+b})_{a,b=0}^{m}\\succ 0\\quad\\text{for every }m\\ge 0,",
+      "id": "positive-hankel",
+      "lean_fragment": "(∀ m : ℕ, (hankel m).PosDef) ∧\n    (∀ x : ℝ, q 0 x = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_0(x)=I_4,\\qquad xQ_0(x)=[R]Q_1(x),",
+      "id": "absorbing-origin",
+      "lean_fragment": "(∀ x : ℝ, q 0 x = 1) ∧\n    (∀ x : ℝ, x • q 0 x = rightBlock * q 1 x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "xQ_n(x)=[R]Q_{n+1}(x)+[L]Q_{n-1}(x)\\quad\\text{for all }n\\ge 1.",
+      "id": "interior-recurrence",
+      "lean_fragment": "(∀ (n : ℕ) (x : ℝ),\n      x • q (n + 1) x = rightBlock * q (n + 2) x + leftBlock * q n x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\int_{\\mathbb R}Q_i(x)\\,dW(x)\\,Q_j(x)^T=0_{4\\times 4}\n\\quad\\text{for all }i,j\\ge 0\\text{ with }i\\ne j.",
+      "id": "pairwise-orthogonality",
+      "lean_fragment": "(∀ i j : ℕ, i ≠ j →\n      (fun a b => MeasureTheory.integral μ\n        (fun x : ℝ => (q i x * weight x * (q j x).transpose) a b)) =\n        (0 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a5a69e4faaa1a90692b959a5063b8d0cac3eb7e",
+  "reading": {
+    "en": {
+      "contribution": "The target states the existence question for the full absorbing half-line transition matrix. It asks for a positive measure on the real line with finite moments of every order and positive definite moment matrices, together with a mutually orthogonal sequence obeying the normalized walk recurrence.",
+      "credit": "Thomas S. Jacq and Carlos F. Lardizabal asked this question in the first part of item three of Section Seven. The matrix measure criterion cited in Section One is due to Dette, Reuther, Studden and Zygmunt.",
+      "motivation": "The split Hadamard coin gives a nearest-neighbor open quantum walk with singular transition blocks in both directions. It tests the reach of the matrix orthogonal polynomial method beyond the nonsingularity hypothesis of the criterion cited in the paper.",
+      "statement": "Does the open quantum walk obtained by splitting the two-dimensional Hadamard coin admit a matrix measure on the half-line in the matrix orthogonal polynomial setting of the paper?\n\nMore precisely, does there exist a positive $4\\times 4$ matrix-valued Borel measure $W$ on $\\mathbb R$, with finite moments of every order, and a sequence of real $4\\times 4$ matrix polynomials $(Q_n)_{n\\ge 0}$ satisfying the recurrence of the walk below, such that all moment Hankel matrices of $W$ are positive definite and the polynomials are mutually orthogonal? Writing $M_k=\\int_{\\mathbb R}x^k\\,dW(x)$, the requirements on the measure and the polynomials are\n$$\n(M_{a+b})_{a,b=0}^{m}\\succ 0\\quad\\text{for every }m\\ge 0,\\qquad\n\\int_{\\mathbb R}Q_i(x)\\,dW(x)\\,Q_j(x)^T=0_{4\\times 4}\n\\quad\\text{for all }i,j\\ge 0\\text{ with }i\\ne j.\n$$\n\nHere positivity of $W$ means that its value on each Borel set is a real symmetric positive semidefinite matrix. The integrals are taken entrywise using matrix multiplication in the indicated order.",
+      "title": "Matrix measure for the Hadamard open quantum walk on the half-line"
+    },
+    "zh": {
+      "contribution": "目标针对带吸收边界的完整半直线分块转移矩阵。它询问实线上是否存在各阶矩有限且所有矩 Hankel 矩阵均正定的正矩阵测度，以及满足该游走归一化递推的一列两两正交矩阵多项式。",
+      "credit": "Thomas S. Jacq 和 Carlos F. Lardizabal 在第七节第三项的第一问提出此题。第一节所引用的矩阵测度判据归功于 Dette、Reuther、Studden 和 Zygmunt。",
+      "motivation": "拆分 Hadamard 币得到一条最近邻开放量子游走，两个方向的分块转移都奇异。原问考察在论文所引存在性判据的可逆性假设失效时，矩阵正交多项式方法的适用范围。",
+      "statement": "将二维 Hadamard 币拆成左移和右移算子后所得的半直线开放量子游走，在论文的矩阵正交多项式框架下，是否存在矩阵测度？\n\n具体而言，是否存在定义在 $\\mathbb R$ 上、各阶矩均有限的正 $4\\times 4$ 矩阵值 Borel 测度 $W$，以及一列满足下述游走递推的实 $4\\times 4$ 矩阵多项式 $(Q_n)_{n\\ge 0}$，使得 $W$ 的各阶矩 Hankel 矩阵均为正定，且这些多项式两两正交？记 $M_k=\\int_{\\mathbb R}x^k\\,dW(x)$，则所求条件为\n$$\n(M_{a+b})_{a,b=0}^{m}\\succ 0\\quad\\text{对每个 }m\\ge 0,\\qquad\n\\int_{\\mathbb R}Q_i(x)\\,dW(x)\\,Q_j(x)^T=0_{4\\times 4}\n\\quad\\text{对所有 }i,j\\ge 0,\\ i\\ne j.\n$$\n\n这里，测度 $W$ 为正是指它在每个 Borel 集上的取值都是实对称半正定矩阵。积分按矩阵元计算，并采用式中所示的矩阵乘法顺序。",
+      "title": "Hadamard 半直线开放量子游走的矩阵测度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211727-2C53-HadamardHalfLineWalkMatrixMeasure",
+  "review_scope": {
+    "boundary_cases": "The omitted left step at site zero gives the upper-block-only row. The zeroth polynomial is the identity, and the first Hankel truncation is the total matrix mass.",
+    "correspondence": {
+      "conclusion": "The positive proposition asks for one matrix measure and one polynomial sequence jointly satisfying the normalized recurrence and pairwise orthogonality.",
+      "correspondence": "The measure is represented by its density with respect to a finite scalar measure. The boundary recurrence is stated at zero and a shifted natural index implements every positive site.",
+      "definitions": "The paper gives the coin in Equation One dot Twenty-Four, row vectorization in Section Two and the absorbing block operator in Section Three. Lean constructs each block and evaluates a sequence of real matrix polynomials.",
+      "hypotheses": "The transition blocks are fixed and both are singular. The proposed measure must be positive on the real line, all moments must be finite, and the corresponding moment Hankel matrices must be positive definite.",
+      "reviewer": "site-review-8_4r1OrHUU5spLhYzt6Fx-VlOsgIP9FT1_PdoziPnV4",
+      "scope": "The target treats the first Hadamard existence question in the paper’s full matrix orthogonal polynomial setting. The question about the triangular pair begins later in the same item.",
+      "source_statement": "Jacq and Lardizabal ask in the first question of item three of Section Seven whether the open quantum walk induced by the split Hadamard coin has an associated matrix measure."
+    },
+    "dependencies": "The Lean target depends on Mathlib matrix, polynomial and measure definitions. The published existence criterion requires nonsingular off-diagonal blocks, so its equivalence cannot be invoked for this coin.",
+    "domains": "Sites, moment orders and polynomial indices are natural numbers. The spectral variable is real and pairs of two-valued indices form the four-dimensional real internal matrix coordinates.",
+    "nonvacuity": "The identity initial polynomial and positive definite zeroth moment rule out the all-zero choices. The boundary equation retains the obstruction caused by a singular right block.",
+    "preparer": "site-publication-5a5a69e4faaa1a90692b959a5063b8d0cac3eb7e",
+    "reviewer": "site-review-8_4r1OrHUU5spLhYzt6Fx-VlOsgIP9FT1_PdoziPnV4",
+    "source_sha256": "cb93a142fc05b258a227de2df4c0893b4b20865b9b5ea5d6b600586b4e57753a",
+    "target_digest": "01ee23ec840000c8006810aa8d3fff59d8198aeea7f2bf0015a1b0536eee54a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas S. Jacq",
+      "Carlos F. Lardizabal"
+    ],
+    "locator": "Section Seven, item three, first question, page twenty-three of the third arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Thomas S. Jacq and Carlos F. Lardizabal posed the Hadamard question. The existence criterion they cite is due to Dette, Reuther, Studden and Zygmunt.",
+    "revision": "5a5a69e4faaa1a90692b959a5063b8d0cac3eb7e",
+    "sha256": "cb93a142fc05b258a227de2df4c0893b4b20865b9b5ea5d6b600586b4e57753a"
+  },
+  "source_digest": "cb93a142fc05b258a227de2df4c0893b4b20865b9b5ea5d6b600586b4e57753a",
+  "sources": {
+    "README.md": {
+      "sha256": "cb93a142fc05b258a227de2df4c0893b4b20865b9b5ea5d6b600586b4e57753a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let scale : ℝ := 1 / Real.sqrt 2\n  let leftCoin : Matrix (Fin 2) (Fin 2) ℝ := fun a b =>\n    if a = 0 then 0 else if b = 0 then scale else -scale\n  let rightCoin : Matrix (Fin 2) (Fin 2) ℝ := fun a _ =>\n    if a = 0 then scale else 0\n  let transitionBlock (coin : Matrix (Fin 2) (Fin 2) ℝ) :\n      Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=\n    fun a b => coin a.1 b.1 * coin a.2 b.2\n  let leftBlock := transitionBlock leftCoin\n  let rightBlock := transitionBlock rightCoin\n  ∃ (μ : MeasureTheory.Measure ℝ)\n      (weight : ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ)\n      (polynomials : ℕ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) (Polynomial ℝ)),\n    let q (n : ℕ) (x : ℝ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=\n      fun a b => (polynomials n a b).eval x\n    let moment (k : ℕ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=\n      fun a b => MeasureTheory.integral μ (fun x : ℝ => x ^ k * weight x a b)\n    let hankel (m : ℕ) :\n        Matrix (Fin (m + 1) × (Fin 2 × Fin 2)) (Fin (m + 1) × (Fin 2 × Fin 2)) ℝ :=\n      fun a b => moment ((a.1 : ℕ) + (b.1 : ℕ)) a.2 b.2\n    MeasureTheory.IsFiniteMeasure μ ∧\n    μ {x : ℝ | ¬ (weight x).PosSemidef} = 0 ∧\n    (∀ (k : ℕ) (a b : Fin 2 × Fin 2),\n      MeasureTheory.Integrable (fun x : ℝ => x ^ k * weight x a b) μ) ∧\n    (∀ m : ℕ, (hankel m).PosDef) ∧\n    (∀ x : ℝ, q 0 x = 1) ∧\n    (∀ x : ℝ, x • q 0 x = rightBlock * q 1 x) ∧\n    (∀ (n : ℕ) (x : ℝ),\n      x • q (n + 1) x = rightBlock * q (n + 2) x + leftBlock * q n x) ∧\n    (∀ i j : ℕ, i ≠ j →\n      (fun a b => MeasureTheory.integral μ\n        (fun x : ℝ => (q i x * weight x * (q j x).transpose) a b)) =\n        (0 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ))\n",
+    "state": "preparing",
+    "target_digest": "01ee23ec840000c8006810aa8d3fff59d8198aeea7f2bf0015a1b0536eee54a1"
+  },
+  "target_id": "proposition"
+}
